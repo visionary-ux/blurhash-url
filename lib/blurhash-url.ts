@@ -3,7 +3,12 @@ export { generateVisionaryCode, parseVisionaryCode } from "../src/visionary-code
 
 export { parseOptionsString } from "../src/image-options";
 export * from "../src/token";
-export { formatToContentType, isBase64UrlEncoded, suggestedBlurhashComponentDimensions } from "../src/util";
+export {
+  extractBlurhashComponentDimensions,
+  formatToContentType,
+  isBase64UrlEncoded,
+  suggestedBlurhashComponentDimensions,
+} from "../src/util";
 export type {
   BlurhashUrl,
   BlurhashUrlFields,

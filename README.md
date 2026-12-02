@@ -145,6 +145,21 @@ export const handler = (request: Request) => {
 
 For a working example of these routes, [blurhash.link](https://blurhash.link) parses incoming Blurhash URLs this way, built on Hono and Cloudflare Workers. Rather than serving images, it renders a details page for the decoded placeholder data.
 
+## API
+
+| Function                               | Description                                                                                        |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `generateBlurhashUrl`                  | Builds a Blurhash URL with embedded image placeholder data.                                        |
+| `parseBlurhashUrl`                     | Decodes a Blurhash URL into its fields and options.                                                |
+| `parseVisionaryString`                 | Parses a Blurhash URL or a Visionary payload (base64url-encoded image placeholder data).           |
+| `generateVisionaryCode`                | Encodes image placeholder metadata into a base64url-encoded Blurhash URL payload.                  |
+| `parseVisionaryCode`                   | Decodes a Visionary payload (Blurhash URL payload) into its fields.                                |
+| `parseOptionsString`                   | Parses the comma-separated options segment from a Blurhash URL into a `BlurhashUrlOptions` object. |
+| `formatToContentType`                  | Maps an image format token to its response content type and file extension.                        |
+| `isBase64UrlEncoded`                   | Returns whether a string contains only base64url-safe characters.                                  |
+| `suggestedBlurhashComponentDimensions` | Returns recommended Blurhash X/Y component counts from image dimensions.                           |
+| `extractBlurhashComponentDimensions`   | Extracts Blurhash X/Y component counts from a Blurhash value.                                      |
+
 ## Frequently Asked Questions
 
 ### What are the benefits of using Blurhash URL?

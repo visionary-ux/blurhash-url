@@ -11,12 +11,21 @@ const fields = {
   url: "vb87s1",
 };
 
-const checkRoot = ({ generateBlurhashUrl, ImageSizeToken, parseBlurhashUrl }) => {
+const checkRoot = ({
+  extractBlurhashComponentDimensions,
+  generateBlurhashUrl,
+  ImageSizeToken,
+  parseBlurhashUrl,
+}) => {
   assert.equal(ImageSizeToken, undefined);
+  assert.equal(typeof extractBlurhashComponentDimensions, "function");
 
   const url = generateBlurhashUrl(fields);
   assert.equal(typeof url, "string");
   assert.equal(parseBlurhashUrl(url).fields.url, fields.url);
+
+  const dims = extractBlurhashComponentDimensions("UNL#hSRQ]z%30b-pxubIGcWV59NHa1I;W=of");
+  assert.deepEqual(dims, { xComponents: 4, yComponents: 4 });
 };
 
 const checkConstants = ({ IMAGE_SIZES, IMAGE_SIZE_LOOKUP, ImageSizeToken }) => {
